@@ -3,1168 +3,889 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Urban Holidays — The World Is Yours</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet"/>
+  <title>Urban Holidays - Tours and Travels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <style>
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --coral:   #FF5733;
-      --teal:    #00BFA5;
-      --yellow:  #FFD600;
-      --violet:  #7C3AED;
-      --sky:     #38BDF8;
-      --dark:    #0D1117;
-      --charcoal:#1E2530;
-      --white:   #FFFFFF;
-      --offwhite:#F8F9FF;
-      --muted:   #6B7280;
+      --navy: #1a2744;
+      --navy-dark: #0f1a30;
+      --blue-btn: #1e3a6e;
+      --teal-dark: #0d2b2b;
+      --white: #ffffff;
+      --light-bg: #f0f4ff;
+      --text: #333;
+      --muted: #666;
+      --accent: #4fc3f7;
     }
 
-    html { scroll-behavior: smooth; font-size: 15px; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--white); color: var(--dark); overflow-x: hidden; font-size: 0.93rem; line-height: 1.6; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; color: var(--text); overflow-x: hidden; }
 
-    /* ─── CUSTOM CURSOR ─── */
-    *, a, button { cursor: none; }
-    #cursor {
-      position: fixed; width: 14px; height: 14px;
-      background: var(--coral); border-radius: 50%;
-      pointer-events: none; z-index: 99999;
-      transform: translate(-50%,-50%);
-      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
-      mix-blend-mode: multiply;
-    }
-    #cursor-ring {
-      position: fixed; width: 40px; height: 40px;
-      border: 2px solid var(--coral); border-radius: 50%;
-      pointer-events: none; z-index: 99998;
-      transform: translate(-50%,-50%);
-      transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s;
-      opacity: 0.5;
-    }
-
-    /* ─── NAVBAR ─── */
+    /* ── NAVBAR ── */
     .navbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      padding: 1.1rem 5%;
+      background: #fff;
       display: flex; align-items: center; justify-content: space-between;
-      transition: background 0.4s, box-shadow 0.4s;
-    }
-    .navbar.scrolled {
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+      padding: 0 2.5rem;
+      height: 70px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
     }
     .nav-logo {
-      display: flex; align-items: center; gap: 0.6rem;
+      display: flex; align-items: center; gap: 0.7rem;
       text-decoration: none;
     }
-    .logo-mark {
-      width: 42px; height: 42px;
-      background: var(--coral);
-      border-radius: 12px;
+    .logo-icon {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800; font-size: 1.2rem;
-      color: white; transform: rotate(-5deg);
-      transition: transform 0.3s;
-    }
-    .nav-logo:hover .logo-mark { transform: rotate(5deg); }
-    .logo-words { line-height: 1; }
-    .logo-words .top { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--dark); }
-    .logo-words .bot { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-    .navbar:not(.scrolled) .logo-words .top { color: white; }
-    .navbar:not(.scrolled) .logo-words .bot { color: rgba(255,255,255,0.6); }
-
-    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none;
-      color: rgba(255,255,255,0.85); transition: color 0.3s;
-      position: relative; padding-bottom: 2px;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: 0; left: 0;
-      width: 0; height: 2px; background: var(--yellow);
-      border-radius: 2px; transition: width 0.3s;
-    }
-    .nav-links a:hover::after { width: 100%; }
-    .navbar.scrolled .nav-links a { color: var(--dark); }
-    .navbar.scrolled .nav-links a::after { background: var(--coral); }
-
-    .nav-btns { display: flex; gap: 0.7rem; align-items: center; }
-    .btn-ghost {
-      padding: 0.5rem 1.2rem; border: 2px solid rgba(255,255,255,0.7);
-      color: white; background: transparent; border-radius: 50px;
-      font-size: 0.8rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
-      text-decoration: none; transition: all 0.3s;
-    }
-    .btn-ghost:hover { background: white; color: var(--dark); }
-    .navbar.scrolled .btn-ghost { border-color: var(--dark); color: var(--dark); }
-    .navbar.scrolled .btn-ghost:hover { background: var(--dark); color: white; }
-    .btn-fill {
-      padding: 0.55rem 1.4rem; background: var(--coral);
-      color: white; border: none; border-radius: 50px;
-      font-size: 0.8rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
-      text-decoration: none; transition: transform 0.2s, box-shadow 0.3s;
-      box-shadow: 0 4px 16px rgba(255,87,51,0.35);
-    }
-    .btn-fill:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,87,51,0.45); }
-
-    /* ─── HERO ─── */
-    .hero {
-      position: relative; min-height: 100vh;
-      display: flex; align-items: center;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0D1117 0%, #1a1f35 50%, #0D2137 100%);
-    }
-
-    /* Animated gradient mesh background */
-    .hero-mesh {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(255,87,51,0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 60% at 80% 30%, rgba(0,191,165,0.15) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 40% at 60% 80%, rgba(255,214,0,0.1) 0%, transparent 55%);
-      animation: meshShift 10s ease-in-out infinite alternate;
-    }
-    @keyframes meshShift {
-      0%   { filter: hue-rotate(0deg); opacity: 1; }
-      100% { filter: hue-rotate(20deg); opacity: 0.85; }
-    }
-
-    /* Floating destination bubbles */
-    .bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .bubble {
-      position: absolute; bottom: -120px;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      color: white; text-align: center; font-size: 0.75rem; line-height: 1.3;
-      animation: floatUp linear infinite;
-      border: 2px solid rgba(255,255,255,0.15);
-      backdrop-filter: blur(4px);
-    }
-    @keyframes floatUp {
-      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
-      10%  { opacity: 0.7; }
-      90%  { opacity: 0.5; }
-      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-    }
-    .b1  { left:5%;  width:80px;  height:80px;  background:rgba(255,87,51,0.25);   animation-duration:14s; animation-delay:0s;   font-size:0.65rem; }
-    .b2  { left:15%; width:55px;  height:55px;  background:rgba(0,191,165,0.2);    animation-duration:18s; animation-delay:2s;   font-size:0.6rem; }
-    .b3  { left:28%; width:95px;  height:95px;  background:rgba(255,214,0,0.15);   animation-duration:12s; animation-delay:4s;   font-size:0.7rem; }
-    .b4  { left:42%; width:65px;  height:65px;  background:rgba(124,58,237,0.2);   animation-duration:16s; animation-delay:1s;   font-size:0.62rem; }
-    .b5  { left:58%; width:85px;  height:85px;  background:rgba(255,87,51,0.18);   animation-duration:15s; animation-delay:3s;   font-size:0.68rem; }
-    .b6  { left:72%; width:60px;  height:60px;  background:rgba(0,191,165,0.22);   animation-duration:19s; animation-delay:6s;   font-size:0.58rem; }
-    .b7  { left:85%; width:75px;  height:75px;  background:rgba(56,189,248,0.18);  animation-duration:13s; animation-delay:5s;   font-size:0.65rem; }
-    .b8  { left:92%; width:50px;  height:50px;  background:rgba(255,214,0,0.2);    animation-duration:17s; animation-delay:7s;   font-size:0.58rem; }
-
-    .hero-content {
-      position: relative; z-index: 3;
-      padding: 120px 5% 80px;
-      max-width: 780px;
-    }
-    .hero-chip {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(255,214,0,0.15); border: 1px solid rgba(255,214,0,0.4);
-      padding: 0.35rem 0.9rem; border-radius: 50px;
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--yellow);
-      margin-bottom: 1.2rem;
-      animation: fadeSlideUp 0.7s 0.2s both;
-    }
-    .hero-chip span { width:6px; height:6px; border-radius:50%; background:var(--yellow); animation: blink 1.5s infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
-
-    .hero-title {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.4rem, 5.5vw, 4.8rem);
-      font-weight: 800; line-height: 1.05;
-      color: white; margin-bottom: 1.2rem;
-      letter-spacing: -0.02em;
-      animation: fadeSlideUp 0.8s 0.4s both;
-    }
-    .hero-title .line-coral { color: var(--coral); display: block; }
-    .hero-title .line-teal  { color: var(--teal);  display: block; }
-
-    /* Typewriter cursor */
-    .typewriter::after {
-      content: '|'; color: var(--yellow);
-      animation: blink 0.8s infinite;
-    }
-
-    .hero-sub {
-      font-size: 0.92rem; color: rgba(255,255,255,0.62);
-      line-height: 1.75; max-width: 420px;
-      margin-bottom: 2rem;
-      font-weight: 300;
-      animation: fadeSlideUp 0.8s 0.6s both;
-    }
-    .hero-actions {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-      animation: fadeSlideUp 0.8s 0.8s both;
-    }
-    .btn-hero-main {
-      padding: 0.8rem 1.9rem; background: var(--coral);
-      color: white; border: none; border-radius: 50px;
-      font-size: 0.83rem; font-weight: 700;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      text-decoration: none;
-      box-shadow: 0 8px 32px rgba(255,87,51,0.45);
-      transition: transform 0.2s, box-shadow 0.3s;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .btn-hero-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,87,51,0.55); }
-    .btn-hero-main .arrow { font-size: 1.2rem; transition: transform 0.3s; }
-    .btn-hero-main:hover .arrow { transform: translateX(4px); }
-    .btn-hero-outline {
-      padding: 0.8rem 1.9rem; background: transparent;
-      color: white; border: 2px solid rgba(255,255,255,0.35);
-      border-radius: 50px; font-size: 0.83rem; font-weight: 700;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      text-decoration: none; transition: all 0.3s;
-    }
-    .btn-hero-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
-
-    /* Right side hero image mosaic */
-    .hero-mosaic {
-      position: absolute; right: 4%; top: 50%;
-      transform: translateY(-50%);
-      width: 420px; height: 500px;
-      z-index: 2;
-      animation: fadeSlideUp 1s 0.5s both;
-    }
-    .mosaic-card {
-      position: absolute; border-radius: 20px; overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      transition: transform 0.4s;
-    }
-    .mosaic-card:hover { transform: scale(1.04) rotate(0deg) !important; }
-    .mosaic-card img { width:100%; height:100%; object-fit:cover; display:block; }
-    .mc1 { width:200px; height:240px; top:0;    left:0;   transform:rotate(-3deg); }
-    .mc2 { width:180px; height:200px; top:20px; right:0;  transform:rotate(3deg); }
-    .mc3 { width:220px; height:200px; bottom:0; left:30px;transform:rotate(2deg); }
-    .mc4 { width:160px; height:180px; bottom:10px;right:20px;transform:rotate(-2deg); }
-
-    /* Floating badge on mosaic */
-    .mosaic-badge {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      background: white; border-radius: 16px; padding: 1rem 1.4rem;
-      text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-      z-index: 5; animation: pulse 3s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.05)} }
-    .mosaic-badge .num { font-family:'Syne',sans-serif; font-size:1.35rem; font-weight:800; color:var(--coral); }
-    .mosaic-badge .txt { font-size:0.6rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
-
-    /* Wave divider */
-    .wave-divider { line-height: 0; }
-    .wave-divider svg { display: block; width: 100%; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ─── STATS ─── */
-    .stats {
-      background: var(--offwhite);
-      padding: 3rem 5%;
-      display: grid; grid-template-columns: repeat(4,1fr);
-      gap: 1rem;
-    }
-    .stat-box {
-      text-align: center; padding: 1.6rem 1.2rem;
-      border-radius: 16px; background: white;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .stat-box:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
-    .stat-box:nth-child(1) .stat-num { color: var(--coral); }
-    .stat-box:nth-child(2) .stat-num { color: var(--teal); }
-    .stat-box:nth-child(3) .stat-num { color: var(--violet); }
-    .stat-box:nth-child(4) .stat-num { color: var(--sky); }
-    .stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; display:block; letter-spacing:-0.02em; line-height:1.1; margin-bottom:0.3rem; }
-    .stat-lbl { font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
-
-    /* ─── ABOUT ─── */
-    .about {
-      padding: 90px 5%;
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 6rem; align-items: center;
-      background: white;
-    }
-    .about-left { position: relative; }
-    .about-main-img {
-      width: 100%; border-radius: 24px; display: block;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.12);
-      aspect-ratio: 4/5; object-fit: cover;
-    }
-    /* Colorful sticker overlays */
-    .sticker {
-      position: absolute; border-radius: 14px; padding: 0.7rem 1.2rem;
-      font-family: 'Syne', sans-serif; font-weight: 700;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-    }
-    .sticker-1 {
-      top: -20px; right: -20px;
-      background: var(--yellow); color: var(--dark);
-      font-size: 0.68rem; transform: rotate(4deg);
-    }
-    .sticker-2 {
-      bottom: 30px; left: -20px;
-      background: var(--teal); color: white;
-      font-size: 0.9rem; transform: rotate(-3deg);
-      padding: 1rem 1.4rem;
-    }
-    .sticker-2 strong { font-size: 1.8rem; display: block; }
-    .sticker-3 {
-      top: 40%; right: -30px;
-      background: var(--coral); color: white;
-      font-size: 0.72rem; transform: rotate(6deg);
-      border-radius: 50px;
-    }
-
-    .about-right .eyebrow {
-      display: inline-block; background: rgba(255,87,51,0.1);
-      color: var(--coral); font-size: 0.68rem; font-weight: 700;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 0.3rem 0.8rem; border-radius: 50px; margin-bottom: 0.8rem;
-    }
-    .about-right h2 {
-      font-family: 'Syne', sans-serif; font-size: clamp(1.6rem,2.8vw,2.3rem);
-      font-weight: 800; line-height: 1.18; color: var(--dark); margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-    .about-right h2 em { font-style: normal; color: var(--coral); }
-    .about-right p { font-size: 0.86rem; color: var(--muted); line-height: 1.84; margin-bottom: 1.8rem; letter-spacing: 0.01em; }
-
-    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem 1.2rem; margin-bottom: 2rem; }
-    .check-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--dark); line-height: 1.4; letter-spacing: 0.01em; }
-    .check-dot {
-      width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.58rem; color: white;
-    }
-    .cd-coral  { background: var(--coral); }
-    .cd-teal   { background: var(--teal); }
-    .cd-violet { background: var(--violet); }
-    .cd-sky    { background: var(--sky); }
-
-    .btn-about {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.75rem 1.7rem; background: var(--dark); color: white;
-      border-radius: 50px; font-size: 0.82rem; font-weight: 700;
-      text-decoration: none; transition: background 0.3s, transform 0.2s;
-    }
-    .btn-about:hover { background: var(--coral); transform: translateY(-2px); }
-
-    /* ─── PACKAGES ─── */
-    .packages {
-      padding: 90px 5%;
-      background: var(--offwhite);
+      color: white; font-size: 1.3rem;
       position: relative; overflow: hidden;
     }
-    .packages::before {
+    .logo-icon::after {
       content: '';
-      position: absolute; top: -200px; right: -200px;
-      width: 500px; height: 500px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,191,165,0.08) 0%, transparent 70%);
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: rgba(255,255,255,0.1);
+    }
+    .logo-text { line-height: 1.1; }
+    .logo-text .name {
+      font-size: 1.35rem; font-weight: 900;
+      color: var(--navy); letter-spacing: 0.03em;
+    }
+    .logo-text .sub {
+      font-size: 0.65rem; font-weight: 600;
+      color: var(--muted); letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .nav-menu { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-menu a {
+      text-decoration: none; font-size: 0.88rem; font-weight: 700;
+      color: var(--text); letter-spacing: 0.04em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--navy); }
+    .nav-actions { display: flex; gap: 0.6rem; align-items: center; }
+    .btn-login {
+      padding: 0.5rem 1.4rem; background: var(--navy);
+      color: white; border: none; border-radius: 5px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      font-family: 'Nunito', sans-serif; transition: opacity 0.2s;
+    }
+    .btn-login:hover { opacity: 0.88; }
+    .btn-register {
+      padding: 0.5rem 1.4rem; background: var(--navy-dark);
+      color: white; border: none; border-radius: 5px;
+      font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      font-family: 'Nunito', sans-serif; transition: opacity 0.2s;
+    }
+    .btn-register:hover { opacity: 0.88; }
+    .btn-app {
+      padding: 0.5rem 1.2rem; background: var(--navy-dark);
+      color: white; border: none; border-radius: 5px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; height: 100vh; min-height: 600px;
+      margin-top: 70px; overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(0,0,0,0.18);
+    }
+    .slide-bg-1 { background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=80'); }
+    .slide-bg-2 { background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1800&q=80'); }
+    .slide-bg-3 { background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1800&q=80'); }
+    .slide-bg-4 { background-image: url('https://images.unsplash.com/photo-1682687221373-b953d7a3e6e5?w=1800&q=80'); }
+
+    /* Destination name top-right in script font */
+    .slide-dest-name {
+      position: absolute; top: 15%; right: 6%;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: rgba(255,255,255,0.85);
+      z-index: 2;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
       pointer-events: none;
     }
-    .sec-header { margin-bottom: 3.5rem; }
-    .sec-header .eyebrow {
-      display: inline-block; background: rgba(0,191,165,0.12);
-      color: var(--teal); font-size: 0.68rem; font-weight: 700;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 0.3rem 0.8rem; border-radius: 50px; margin-bottom: 0.6rem;
-    }
-    .sec-header h2 {
-      font-family: 'Syne', sans-serif; font-size: clamp(1.6rem,3vw,2.4rem);
-      font-weight: 800; color: var(--dark); margin-bottom: 0.4rem;
-    }
-    .sec-header p { color: var(--muted); font-size: 0.83rem; }
-    .sec-header .flex-row { display: flex; align-items: flex-end; justify-content: space-between; }
 
-    /* Tab pills */
-    .tab-pills { display: flex; gap: 0.4rem; }
-    .tab-pill {
-      padding: 0.55rem 1.4rem; border-radius: 50px; border: none;
-      font-size: 0.8rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: all 0.3s;
+    /* Center content */
+    .hero-center {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; gap: 1.8rem;
     }
-    .tab-pill.active { background: var(--dark); color: white; }
-    .tab-pill:not(.active) { background: white; color: var(--muted); }
-    .tab-pill:not(.active):hover { background: var(--dark); color: white; }
+    .hero-tagline {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 800; color: white;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      letter-spacing: -0.01em;
+    }
+    .btn-book-now {
+      padding: 0.9rem 2.8rem;
+      background: var(--navy);
+      color: white; border: none;
+      border-radius: 50px;
+      font-size: 1rem; font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer; text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-book-now:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.35); }
 
-    /* Flip cards */
-    .cards-grid {
-      display: grid; grid-template-columns: repeat(4,1fr);
-      gap: 1.4rem;
+    /* Slide dots */
+    .hero-dots {
+      position: absolute; bottom: 22%; left: 50%;
+      transform: translateX(-50%);
+      z-index: 4; display: flex; gap: 0.5rem;
     }
-    .flip-card { perspective: 1000px; height: 320px; }
-    .flip-inner {
-      width:100%; height:100%;
-      transition: transform 0.65s cubic-bezier(.4,0,.2,1);
-      transform-style: preserve-3d; position: relative;
+    .hero-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: rgba(255,255,255,0.5); cursor: pointer;
+      border: none; transition: background 0.3s;
     }
-    .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+    .hero-dot.active { background: var(--navy); }
 
-    .flip-front, .flip-back {
-      position: absolute; inset: 0;
-      border-radius: 20px; overflow: hidden;
-      backface-visibility: hidden;
+    /* Torn paper / wave bottom edge */
+    .hero-torn {
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      z-index: 5; line-height: 0;
     }
-    .flip-front img { width:100%; height:100%; object-fit:cover; display:block; }
-    .flip-front-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 52%);
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 1.2rem 1.3rem 1.3rem;
-      gap: 0.2rem;
-    }
-    .flip-front-overlay .dest { font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.65); font-weight:600; }
-    .flip-front-overlay .name { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; color:white; line-height:1.2; letter-spacing:-0.01em; }
+    .hero-torn svg { display: block; width: 100%; }
 
-    .flip-back { transform: rotateY(180deg); padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .fb-coral  { background: linear-gradient(135deg, var(--coral) 0%, #ff8a65 100%); }
-    .fb-teal   { background: linear-gradient(135deg, var(--teal)  0%, #26c6da 100%); }
-    .fb-violet { background: linear-gradient(135deg, var(--violet)0%, #a78bfa 100%); }
-    .fb-sky    { background: linear-gradient(135deg, #0ea5e9 0%,  var(--sky) 100%); }
-    .fb-yellow { background: linear-gradient(135deg, #f59e0b 0%,  var(--yellow) 100%); }
-    .fb-green  { background: linear-gradient(135deg, #10b981 0%,  #34d399 100%); }
-    .fb-pink   { background: linear-gradient(135deg, #ec4899 0%,  #f472b6 100%); }
-    .fb-orange { background: linear-gradient(135deg, #f97316 0%,  #fb923c 100%); }
-    .flip-back .back-label { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.7); display:block; margin-bottom:0.1rem; }
-    .flip-back .back-name { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; color:white; margin:0.4rem 0 0.5rem; line-height:1.2; letter-spacing:-0.01em; }
-    .flip-back .back-price { font-size:0.75rem; color:rgba(255,255,255,0.75); letter-spacing:0.01em; margin-bottom:0.6rem; }
-    .flip-back .back-price strong { font-size:1.1rem; color:white; font-weight:800; letter-spacing:-0.01em; }
-    .flip-back .back-details { font-size:0.76rem; color:rgba(255,255,255,0.78); line-height:1.72; flex:1; margin:0.2rem 0 0.8rem; }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      background: rgba(255,255,255,0.25); color: white;
-      padding: 0.45rem 1rem; border-radius: 50px;
-      font-size: 0.72rem; font-weight: 700; text-decoration: none;
-      transition: background 0.2s; width: fit-content;
-      border: 1px solid rgba(255,255,255,0.4);
+    /* Promo cards row below hero (visible below the fold) */
+    .promo-row {
+      display: flex;
+      background: #f5f5f0;
+      overflow-x: auto;
+      gap: 0;
     }
-    .back-btn:hover { background: rgba(255,255,255,0.4); }
-
-    /* ─── OVERSEAS ─── */
-    .overseas { padding: 0 5% 90px; background: var(--offwhite); }
-    .overseas h2 {
-      font-family:'Syne',sans-serif; font-size:clamp(1.5rem,2.8vw,2.1rem);
-      font-weight:800; color:var(--dark); margin-bottom:2rem; text-align:center;
-    }
-    .overseas-grid {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 1.4rem; align-items: stretch;
-    }
-    .intl-card {
-      border-radius: 22px; overflow: hidden; position: relative;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      transition: transform 0.4s, box-shadow 0.4s;
-      min-height: 300px;
-    }
-    .intl-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
-    .intl-card img { width:100%; height:100%; object-fit:cover; display:block; }
-    .intl-overlay {
-      position:absolute; inset:0;
-      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.05) 50%);
-      display:flex; flex-direction:column; justify-content:flex-end; padding:1.4rem 1.5rem 1.5rem;
-      gap: 0.25rem;
-    }
-    .intl-tag {
-      font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase;
-      color:var(--yellow); font-weight:700;
-      margin-bottom: 0.2rem;
-    }
-    .intl-name {
-      font-family:'Syne',sans-serif; font-size:1rem; font-weight:700;
-      color:white; line-height:1.25; letter-spacing:-0.01em;
-    }
-    .intl-card:first-child .intl-name { font-size:1.2rem; }
-    .intl-price { font-size:0.72rem; color:rgba(255,255,255,0.65); font-weight:400; margin-top:0.1rem; }
-    .intl-price b { color:rgba(255,255,255,0.9); font-weight:600; }
-    /* Color accent bar at top */
-    .intl-card::before {
-      content:''; position:absolute; top:0; left:0; right:0;
-      height:4px; z-index:2;
-    }
-    .ic-coral::before  { background: var(--coral); }
-    .ic-teal::before   { background: var(--teal); }
-    .ic-violet::before { background: var(--violet); }
-
-    /* ─── WHY CHOOSE US ─── */
-    .why {
-      padding: 90px 5%;
-      background: var(--dark);
+    .promo-card {
+      flex: 1; min-width: 320px;
+      aspect-ratio: 16/7;
+      background-size: cover; background-position: center;
       position: relative; overflow: hidden;
     }
-    /* Decorative grid lines */
-    .why::before {
-      content:''; position:absolute; inset:0;
-      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events:none;
+    .promo-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(0,0,0,0.35);
     }
-    .why-top { display:flex; gap:6rem; align-items:flex-start; margin-bottom:4rem; position:relative; }
-    .why-top .eyebrow { display:inline-block; background:rgba(255,87,51,0.15); color:var(--coral); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.3rem 0.8rem; border-radius:50px; margin-bottom:0.7rem; }
-    .why-top h2 { font-family:'Syne',sans-serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; color:white; line-height:1.18; letter-spacing:-0.02em; margin:0.5rem 0 1rem; }
-    .why-top p { color:rgba(255,255,255,0.52); font-size:0.85rem; line-height:1.82; max-width:360px; letter-spacing:0.01em; }
-    .why-top-img {
-      flex: 0 0 380px; border-radius:24px; overflow:hidden;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
-      position:relative;
-    }
-    .why-top-img img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
-    .why-top-img::after {
-      content:''; position:absolute; inset:0; border-radius:24px;
-      background: linear-gradient(135deg, rgba(255,87,51,0.2) 0%, transparent 60%);
+    .promo-label {
+      position: absolute; bottom: 1rem; left: 1.2rem;
+      z-index: 2; color: white;
+      font-size: 1.1rem; font-weight: 800;
     }
 
-    .why-features {
-      display: grid; grid-template-columns: repeat(3,1fr); gap:1.5rem;
-      position:relative;
-    }
-    .why-feat {
-      padding: 1.6rem 1.8rem 1.8rem; border-radius:20px;
-      border: 1px solid rgba(255,255,255,0.07);
-      background: rgba(255,255,255,0.03);
-      transition: background 0.3s, border-color 0.3s, transform 0.3s;
-      position:relative; overflow:hidden;
-    }
-    .why-feat::before {
-      content:''; position:absolute; top:0; left:0; right:0; height:3px;
-      border-radius:20px 20px 0 0;
-    }
-    .wf-c::before { background:var(--coral); }
-    .wf-t::before { background:var(--teal); }
-    .wf-y::before { background:var(--yellow); }
-    .wf-v::before { background:var(--violet); }
-    .wf-s::before { background:var(--sky); }
-    .wf-g::before { background:#10b981; }
-    .why-feat:hover { background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.14); transform:translateY(-4px); }
-    .wf-icon { font-size:1.5rem; margin-bottom:0.8rem; display:block; }
-    .why-feat h4 { font-family:'Syne',sans-serif; font-size:0.88rem; font-weight:700; color:white; margin-bottom:0.5rem; letter-spacing:0.01em; }
-    .why-feat p { font-size:0.78rem; color:rgba(255,255,255,0.52); line-height:1.72; letter-spacing:0.01em; }
-
-    /* ─── TESTIMONIALS ─── */
-    .testimonials {
-      padding: 90px 5%;
-      background: white;
-      position:relative;
-    }
-    .testi-header { text-align:center; margin-bottom:3.5rem; }
-    .testi-header .eyebrow { display:inline-block; background:rgba(124,58,237,0.1); color:var(--violet); font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.3rem 0.8rem; border-radius:50px; margin-bottom:0.7rem; }
-    .testi-header h2 { font-family:'Syne',sans-serif; font-size:clamp(1.6rem,3vw,2.3rem); font-weight:800; color:var(--dark); }
-
-    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
-    .testi-card {
-      padding: 1.8rem 2rem 2rem; border-radius:20px;
-      background: var(--offwhite);
-      border: 1px solid rgba(0,0,0,0.06);
-      transition: transform 0.3s, box-shadow 0.3s;
-      position:relative;
-    }
-    .testi-card:hover { transform:translateY(-6px); box-shadow:0 16px 50px rgba(0,0,0,0.1); }
-    /* Top accent */
-    .testi-card::before { content:''; position:absolute; top:0; left:2rem; width:40px; height:3px; border-radius:0 0 4px 4px; }
-    .tc-c::before { background:var(--coral); }
-    .tc-t::before { background:var(--teal); }
-    .tc-v::before { background:var(--violet); }
-
-    .testi-stars { font-size:0.78rem; color:var(--yellow); letter-spacing:2px; margin-bottom:0.8rem; }
-    .testi-quote { font-size:2rem; color:rgba(0,0,0,0.1); font-family:Georgia,serif; line-height:0.8; margin-bottom:0.5rem; }
-    .testi-text { font-size:0.82rem; color:#555; line-height:1.82; margin-bottom:1.5rem; font-style:italic; letter-spacing:0.01em; }
-    .testi-author { display:flex; align-items:center; gap:0.7rem; }
-    .testi-av {
-      width:38px; height:38px; border-radius:50%; flex-shrink:0;
-      display:flex; align-items:center; justify-content:center;
-      font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; color:white;
-    }
-    .testi-name { font-size:0.83rem; font-weight:700; color:var(--dark); letter-spacing:0.01em; }
-    .testi-role { font-size:0.7rem; color:var(--muted); letter-spacing:0.03em; margin-top:0.15rem; }
-
-    /* ─── CTA STRIP ─── */
-    .cta-strip {
+    /* ── ABOUT ── */
+    .about {
       padding: 80px 5%;
-      background: linear-gradient(135deg, var(--coral) 0%, #ff8a65 50%, #ffb347 100%);
-      display:flex; align-items:center; justify-content:space-between; gap:3rem;
-      position:relative; overflow:hidden;
+      display: flex; align-items: center; gap: 5%;
+      background: #fff;
     }
-    .cta-strip::before {
-      content:''; position:absolute; inset:0;
-      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      pointer-events:none;
+    .about-img {
+      flex: 0 0 46%;
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      position: relative;
     }
-    .cta-strip h2 { font-family:'Syne',sans-serif; font-size:clamp(1.4rem,2.8vw,2.2rem); font-weight:800; color:white; line-height:1.2; position:relative; }
-    .cta-strip p { color:rgba(255,255,255,0.8); font-size:0.85rem; margin-top:0.5rem; position:relative; }
-    .cta-strip .actions { display:flex; gap:1rem; flex-wrap:wrap; position:relative; }
-    .btn-cta-white { padding:0.75rem 1.8rem; background:white; color:var(--coral); border:none; border-radius:50px; font-size:0.82rem; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif; text-decoration:none; transition:transform 0.2s,box-shadow 0.3s; box-shadow:0 8px 30px rgba(0,0,0,0.15); }
-    .btn-cta-white:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(0,0,0,0.2); }
-    .btn-cta-ghost2 { padding:0.75rem 1.8rem; background:transparent; color:white; border:2px solid rgba(255,255,255,0.7); border-radius:50px; font-size:0.82rem; font-weight:700; font-family:'Plus Jakarta Sans',sans-serif; text-decoration:none; transition:all 0.3s; }
-    .btn-cta-ghost2:hover { background:rgba(255,255,255,0.15); border-color:white; }
+    .about-img img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
+    /* dashed circle decoration */
+    .deco-circle {
+      position: absolute;
+      border: 2px dashed rgba(100,130,200,0.35);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .deco-left { width: 160px; height: 160px; left: -50px; top: 50%; transform: translateY(-50%); }
+    .deco-right { width: 200px; height: 200px; right: -60px; top: 20%; }
 
-    /* ─── FOOTER ─── */
+    .about-content { flex: 1; }
+    .script-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem; color: var(--navy);
+      display: block; margin-bottom: 0.5rem;
+    }
+    .section-heading {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; color: var(--navy-dark);
+      line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .section-para {
+      font-size: 0.95rem; color: #555; line-height: 1.75;
+      margin-bottom: 1.8rem; max-width: 480px;
+    }
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 2rem; margin-bottom: 2rem;
+    }
+    .feature-row {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.92rem; font-weight: 700; color: var(--navy-dark);
+    }
+    .feature-row .check {
+      width: 22px; height: 22px; background: var(--navy);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 0.65rem; flex-shrink: 0;
+    }
+    .btn-learn {
+      padding: 0.75rem 2rem; background: var(--navy);
+      color: white; border: none; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 800;
+      font-family: 'Nunito', sans-serif; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: opacity 0.2s;
+    }
+    .btn-learn:hover { opacity: 0.85; }
+
+    /* ── PACKAGES SECTION ── */
+    .packages-section { padding: 70px 5%; background: #fff; }
+    .section-center { text-align: center; margin-bottom: 3rem; }
+    .section-center .script-label { font-size: 1.6rem; }
+    .section-center .section-heading { font-size: clamp(2rem, 4vw, 3rem); }
+    .section-center .section-para { margin: 0 auto; color: #666; }
+
+    /* Cards scroll row */
+    .cards-row {
+      display: flex; gap: 1.2rem;
+      overflow-x: auto; padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .cards-row::-webkit-scrollbar { display: none; }
+
+    .pkg-card {
+      flex: 0 0 calc(25% - 1rem);
+      min-width: 240px;
+      border-radius: 14px; overflow: hidden;
+      position: relative; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+      aspect-ratio: 3/4;
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.18); }
+    .pkg-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pkg-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+    }
+    .pkg-card-name {
+      position: absolute; bottom: 1.2rem; left: 1.2rem;
+      color: white; font-weight: 800; font-size: 1.05rem;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    /* Overseas / international - 3 large cards */
+    .overseas-row {
+      display: flex; gap: 1.4rem;
+    }
+    .intl-card {
+      flex: 1; border-radius: 18px; overflow: hidden;
+      position: relative; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transition: transform 0.3s;
+      min-height: 380px;
+    }
+    .intl-card:hover { transform: translateY(-6px); }
+    .intl-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .intl-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 55%);
+    }
+    .intl-card-name {
+      position: absolute; bottom: 1.4rem; left: 1.4rem;
+      color: white; font-weight: 900; font-size: 1.2rem; z-index: 2;
+    }
+
+    /* ── WHY CHOOSE US ── */
+    .why-section {
+      background: #1c2333;
+      padding: 80px 5%;
+      display: flex; gap: 5%; align-items: flex-start;
+    }
+    .why-images {
+      flex: 0 0 44%;
+      position: relative; height: 520px;
+    }
+    /* Three overlapping circles */
+    .circle-img {
+      position: absolute;
+      border-radius: 50%; overflow: hidden;
+      border: 5px solid white;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .circle-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ci-1 { width: 230px; height: 230px; top: 30px; left: 60px; }
+    .ci-2 { width: 300px; height: 300px; top: 130px; left: 80px; }
+    .ci-3 { width: 200px; height: 200px; top: 290px; left: 260px; }
+    /* Large outline oval behind circles */
+    .oval-outline {
+      position: absolute;
+      width: 340px; height: 480px;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      top: 20px; left: 40px;
+      pointer-events: none;
+    }
+
+    .why-content { flex: 1; }
+    .why-content .script-label { color: #4fc3f7; }
+    .why-content .section-heading { color: white; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+    .why-content .section-para { color: rgba(255,255,255,0.65); margin-bottom: 2rem; }
+    .why-cards {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 1.5rem 1.4rem;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+    .why-icon-wrap {
+      width: 46px; height: 46px; background: var(--navy);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; margin-bottom: 0.9rem;
+      color: white; font-size: 1.1rem;
+    }
+    .why-card h4 { font-size: 1rem; font-weight: 800; color: white; margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 80px 5%;
+      background: #eef2fb;
+      position: relative; overflow: hidden;
+    }
+    .testi-header { text-align: center; margin-bottom: 3.5rem; }
+    .testi-header .section-heading { font-size: clamp(2rem, 4vw, 2.8rem); }
+    .testi-header .section-para { color: #666; margin: 0 auto; }
+
+    /* Floating avatar circles on sides */
+    .float-avatar {
+      position: absolute; border-radius: 50%; overflow: hidden;
+      border: 3px solid white;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .float-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fa-tl { width: 65px; height: 65px; top: 80px; left: 3%; }
+    .fa-bl { width: 52px; height: 52px; top: 55%; left: 1.5%; }
+    .fa-tr { width: 65px; height: 65px; top: 80px; right: 3%; }
+    .fa-br { width: 58px; height: 58px; top: 58%; right: 1.5%; }
+
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: white; border-radius: 12px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.04);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+    .testi-quote-icon {
+      font-size: 4rem; font-weight: 900;
+      color: #d0d8e8; line-height: 1;
+      font-family: Georgia, serif;
+      margin-bottom: 0.5rem;
+    }
+    .testi-text {
+      font-size: 0.9rem; color: #444; line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .divider-line { width: 1px; height: 40px; background: #ddd; margin: 0 auto 1.5rem; }
+    .testi-name { font-size: 1rem; font-weight: 900; color: var(--navy-dark); }
+    .testi-role { font-size: 0.8rem; color: #888; margin-top: 0.2rem; }
+
+    /* ── FOOTER ── */
     footer {
-      background: var(--dark);
-      padding: 70px 5% 0;
-      color: rgba(255,255,255,0.55);
+      background: #0c2020;
+      padding: 60px 5% 0;
+      color: rgba(255,255,255,0.7);
     }
-    .footer-top {
-      display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr;
-      gap:4rem; padding-bottom:50px;
-      border-bottom:1px solid rgba(255,255,255,0.07);
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2.2fr 1fr 1fr 1.6fr;
+      gap: 3.5rem;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .footer-brand .logo-mark-f {
-      width:50px;height:50px;background:var(--coral);border-radius:14px;
-      display:flex;align-items:center;justify-content:center;
-      font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:white;
-      transform:rotate(-5deg); margin-bottom:1rem;
+    .footer-logo {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1.2rem; text-decoration: none;
     }
-    .footer-brand .brand-name { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:800; color:white; }
-    .footer-brand .brand-sub { font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.4); }
-    .footer-brand p { font-size:0.8rem; line-height:1.75; margin:1rem 0 1.5rem; max-width:280px; }
-    .social-row { display:flex; gap:0.7rem; }
-    .soc-btn {
-      width:38px;height:38px;border-radius:10px;
-      display:flex;align-items:center;justify-content:center;
-      font-size:0.85rem; text-decoration:none; color:rgba(255,255,255,0.6);
-      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);
-      transition:all 0.3s;
+    .footer-logo .logo-icon { background: rgba(255,255,255,0.12); }
+    .footer-logo .logo-text .name { color: white; }
+    .footer-logo .logo-text .sub { color: rgba(255,255,255,0.5); }
+    .footer-desc { font-size: 0.88rem; line-height: 1.75; margin-bottom: 1.8rem; max-width: 300px; }
+    .social-icons { display: flex; gap: 0.7rem; }
+    .social-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; color: rgba(255,255,255,0.7);
+      text-decoration: none; font-size: 0.9rem;
+      transition: background 0.3s, color 0.3s;
     }
-    .soc-btn:hover { color:white; transform:translateY(-3px); }
-    .soc-fb:hover  { background:#1877f2; border-color:#1877f2; }
-    .soc-tw:hover  { background:#1da1f2; border-color:#1da1f2; }
-    .soc-ig:hover  { background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%); border-color:#fd5949; }
-    .soc-li:hover  { background:#0077b5; border-color:#0077b5; }
+    .social-icon:hover { background: white; color: var(--navy); }
 
-    .footer-col h4 { font-family:'Syne',sans-serif; font-size:0.88rem; font-weight:700; color:white; margin-bottom:1.2rem; letter-spacing:0.03em; }
-    .footer-links { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
-    .footer-links a { color:rgba(255,255,255,0.5); text-decoration:none; font-size:0.8rem; transition:color 0.2s,padding 0.2s; display:flex; align-items:center; gap:0.5rem; line-height:1.5; letter-spacing:0.01em; }
-    .footer-links a::before { content:'›'; color:var(--coral); font-size:1rem; }
-    .footer-links a:hover { color:white; padding-left:4px; }
+    .footer-col h4 {
+      color: white; font-size: 1.05rem; font-weight: 800;
+      margin-bottom: 1.4rem; letter-spacing: 0.02em;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links a {
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.88rem; transition: color 0.2s;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .footer-links a:hover { color: white; }
+    .footer-links a::before { content: '»'; color: rgba(255,255,255,0.4); font-size: 0.8rem; }
 
-    .contact-item { display:flex; align-items:flex-start; gap:0.8rem; margin-bottom:1rem; }
-    .ci-icon { width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.8rem; }
-    .ci-c  { background:rgba(255,87,51,0.2);  color:var(--coral); }
-    .ci-t  { background:rgba(0,191,165,0.2);  color:var(--teal); }
-    .ci-y  { background:rgba(255,214,0,0.2);  color:#f59e0b; }
-    .ci-text { font-size:0.8rem; line-height:1.7; color:rgba(255,255,255,0.55); letter-spacing:0.01em; }
+    .contact-row {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      margin-bottom: 1.1rem; font-size: 0.88rem;
+    }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.85rem;
+    }
+    .ci-green { background: rgba(76, 175, 80, 0.2); color: #66bb6a; }
+    .ci-blue { background: rgba(33, 150, 243, 0.2); color: #64b5f6; }
+    .ci-orange { background: rgba(255, 152, 0, 0.2); color: #ffa726; }
 
     .footer-bottom {
-      padding: 1.5rem 0;
-      display:flex; justify-content:space-between; align-items:center;
-      font-size:0.8rem;
+      padding: 1.4rem 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; color: rgba(255,255,255,0.45);
     }
-    .footer-bottom a { color:var(--coral); text-decoration:none; }
+    .footer-bottom a { color: #4fc3f7; text-decoration: none; }
 
-    /* ─── SCROLL TO TOP ─── */
+    /* Scroll to top */
     .scroll-top {
-      position:fixed; bottom:2rem; right:2rem; z-index:999;
-      width:46px;height:46px;border-radius:14px;
-      background:var(--coral); color:white; border:none;
-      font-size:1rem; display:flex;align-items:center;justify-content:center;
-      box-shadow:0 4px 20px rgba(255,87,51,0.45);
-      opacity:0; transition:opacity 0.3s, transform 0.3s;
-      transform:translateY(10px);
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--navy); color: white; border: none;
+      font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      opacity: 0; transition: opacity 0.3s;
     }
-    .scroll-top.show { opacity:1; transform:translateY(0); }
+    .scroll-top.show { opacity: 1; }
 
-    /* ─── REVEAL ANIMATIONS ─── */
-    .reveal { opacity:0; transform:translateY(32px); transition:opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-    .reveal.d1 { transition-delay:0.1s; }
-    .reveal.d2 { transition-delay:0.2s; }
-    .reveal.d3 { transition-delay:0.3s; }
-    .reveal.d4 { transition-delay:0.4s; }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width:1100px) {
-      .hero-mosaic { display:none; }
-      .cards-grid { grid-template-columns:repeat(2,1fr); }
-      .about { gap:3rem; }
-      .why-features { grid-template-columns:repeat(2,1fr); }
-      .testi-grid { grid-template-columns:1fr; }
-      .footer-top { grid-template-columns:1fr 1fr; gap:2.5rem; }
-      .overseas-grid { grid-template-columns:1fr 1fr; }
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
     }
-    @media (max-width:768px) {
-      .nav-links, .btn-ghost { display:none; }
-      .about { grid-template-columns:1fr; }
-      .stats { grid-template-columns:repeat(2,1fr); }
-      .why-top { flex-direction:column; gap:2rem; }
-      .why-top-img { flex:none; width:100%; }
-      .why-features { grid-template-columns:1fr; }
-      .cards-grid { grid-template-columns:1fr 1fr; }
-      .overseas-grid { grid-template-columns:1fr; }
-      .cta-strip { flex-direction:column; text-align:center; }
-      .footer-top { grid-template-columns:1fr; gap:2rem; }
-      #cursor, #cursor-ring { display:none; }
-      *,a,button { cursor:auto; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about { flex-direction: column; }
+      .about-img { flex: auto; width: 100%; }
+      .why-section { flex-direction: column; }
+      .why-images { width: 100%; height: 360px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .overseas-row { flex-direction: column; }
+      .slide-dest-name { font-size: 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      .navbar { padding: 0 1.2rem; }
+      .nav-menu { display: none; }
+      .btn-app { display: none; }
+      .about, .why-section { padding: 50px 4%; }
+      .packages-section { padding: 50px 4%; }
+      .testimonials { padding: 50px 4%; }
+      footer { padding: 40px 4% 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+      .why-cards { grid-template-columns: 1fr; }
+      .float-avatar { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- CUSTOM CURSOR -->
-  <div id="cursor"></div>
-  <div id="cursor-ring"></div>
-
   <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar">
     <a href="#" class="nav-logo">
-      <div class="logo-mark">UH</div>
-      <div class="logo-words">
-        <div class="top">URBAN HOLIDAYS</div>
-        <div class="bot">Tours & Travels</div>
+      <div class="logo-icon">
+        <i class="fas fa-plane-departure"></i>
+      </div>
+      <div class="logo-text">
+        <div class="name">URBAN HOLIDAYS</div>
+        <div class="sub">Tours and Travels</div>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#packages">Tours</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact">Contact</a></li>
+
+    <ul class="nav-menu">
+      <li><a href="#">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#packages">TOURS</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#contact">CONTACT</a></li>
     </ul>
-    <div class="nav-btns">
-      <a href="#" class="btn-ghost">Login</a>
-      <a href="#" class="btn-fill">Register</a>
+
+    <div class="nav-actions">
+      <button class="btn-login">Login</button>
+      <button class="btn-register">Register</button>
+      <button class="btn-app"><i class="fas fa-download"></i> Download App</button>
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO SLIDER -->
   <section class="hero">
-    <div class="hero-mesh"></div>
-    <div class="bubbles">
-      <div class="bubble b1">Goa</div>
-      <div class="bubble b2">Ooty</div>
-      <div class="bubble b3">Manali</div>
-      <div class="bubble b4">Bali</div>
-      <div class="bubble b5">Kerala</div>
-      <div class="bubble b6">Dubai</div>
-      <div class="bubble b7">Thailand</div>
-      <div class="bubble b8">Ladakh</div>
+    <div class="hero-slide slide-bg-1 active"></div>
+    <div class="hero-slide slide-bg-2"></div>
+    <div class="hero-slide slide-bg-3"></div>
+    <div class="hero-slide slide-bg-4"></div>
+
+    <!-- Destination name top-right -->
+    <div class="slide-dest-name" id="dest-name">Wayanad</div>
+
+    <div class="hero-center">
+      <h1 class="hero-tagline" id="hero-tagline">start your journey</h1>
+      <a href="#packages" class="btn-book-now">Book Now</a>
     </div>
 
-    <div class="hero-content">
-      <div class="hero-chip"><span></span> India's Most Loved Travel Brand</div>
-      <h1 class="hero-title">
-        The World<br>
-        <span class="line-coral">Is Calling</span>
-        <span class="line-teal typewriter" id="typewriter">You.</span>
-      </h1>
-      <p class="hero-sub">Handcrafted journeys for the curious soul. From snow-capped peaks to golden shores — we design trips that feel like <em>you</em>.</p>
-      <div class="hero-actions">
-        <a href="#packages" class="btn-hero-main">Explore Packages <span class="arrow">→</span></a>
-        <a href="#about" class="btn-hero-outline">Our Story</a>
-      </div>
+    <div class="hero-dots">
+      <button class="hero-dot active" onclick="goSlide(0)"></button>
+      <button class="hero-dot" onclick="goSlide(1)"></button>
+      <button class="hero-dot" onclick="goSlide(2)"></button>
+      <button class="hero-dot" onclick="goSlide(3)"></button>
     </div>
 
-    <div class="hero-mosaic">
-      <div class="mosaic-card mc1"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80" alt=""/></div>
-      <div class="mosaic-card mc2"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80" alt=""/></div>
-      <div class="mosaic-card mc3"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&q=80" alt=""/></div>
-      <div class="mosaic-card mc4"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&q=80" alt=""/></div>
-      <div class="mosaic-badge">
-        <div class="num">12K+</div>
-        <div class="txt">Happy<br>Travelers</div>
-      </div>
+    <!-- Torn paper SVG -->
+    <div class="hero-torn">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,80 L0,40 Q30,25 60,38 Q90,52 120,35 Q150,18 180,32 Q210,46 240,30 Q270,14 300,28 Q330,42 360,26 Q390,10 420,24 Q450,38 480,22 Q510,6 540,20 Q570,34 600,18 Q630,2 660,16 Q690,30 720,14 Q750,0 780,14 Q810,28 840,12 Q870,0 900,14 Q930,28 960,12 Q990,0 1020,14 Q1050,28 1080,14 Q1110,2 1140,16 Q1170,30 1200,16 Q1230,4 1260,18 Q1290,32 1320,18 Q1350,6 1380,20 Q1410,34 1440,22 L1440,80 Z" fill="#ffffff"/>
+      </svg>
     </div>
   </section>
 
-  <!-- WAVE -->
-  <div class="wave-divider" style="background:#0D1117; margin-top:-2px;">
-    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="#F8F9FF"/>
-    </svg>
-  </div>
-
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat-box reveal">
-      <span class="stat-num" data-target="12000">0</span>
-      <span class="stat-lbl">Happy Travelers</span>
-    </div>
-    <div class="stat-box reveal d1">
-      <span class="stat-num" data-target="85">0</span>
-      <span class="stat-lbl">Destinations</span>
-    </div>
-    <div class="stat-box reveal d2">
-      <span class="stat-num" data-target="8">0</span>
-      <span class="stat-lbl">Years Experience</span>
-    </div>
-    <div class="stat-box reveal d3">
-      <span class="stat-num" data-suffix="★">4.9</span>
-      <span class="stat-lbl">Average Rating</span>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
+  <!-- ABOUT US -->
   <section class="about" id="about">
-    <div class="about-left reveal">
-      <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=800&q=80" alt="Travel" class="about-main-img"/>
-      <div class="sticker sticker-1">✈ 500+ Tours Done!</div>
-      <div class="sticker sticker-2"><strong>8</strong>Years of Excellence</div>
-      <div class="sticker sticker-3">🌍 85+ Destinations</div>
-    </div>
-    <div class="about-right">
-      <span class="eyebrow reveal">About Urban Holidays</span>
-      <h2 class="reveal d1">We Plan Your <em>Perfect</em><br>Dream Vacation</h2>
-      <p class="reveal d2">Discover breathtaking destinations with Urban Holidays. We don't just book trips — we craft stories. Every itinerary is thoughtfully designed around <em>you</em>, ensuring a seamless and unforgettable travel experience from start to finish.</p>
-      <div class="checklist reveal d2">
-        <div class="check-item"><span class="check-dot cd-coral">✓</span> Custom Itineraries</div>
-        <div class="check-item"><span class="check-dot cd-teal">✓</span> Curated Spots</div>
-        <div class="check-item"><span class="check-dot cd-violet">✓</span> 24/7 Travel Support</div>
-        <div class="check-item"><span class="check-dot cd-sky">✓</span> Best Price Guarantee</div>
-        <div class="check-item"><span class="check-dot cd-coral">✓</span> Expert Local Guides</div>
-        <div class="check-item"><span class="check-dot cd-teal">✓</span> Easy Booking</div>
-      </div>
-      <a href="#" class="btn-about reveal d3">Learn More <span>→</span></a>
-    </div>
-  </section>
+    <!-- Deco circles -->
+    <div class="deco-circle deco-left" style="position:absolute;"></div>
 
-  <!-- WAVE -->
-  <div class="wave-divider" style="background:white;">
-    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <path d="M0,25 C360,50 720,0 1080,25 C1260,37 1350,12 1440,25 L1440,50 L0,50 Z" fill="#F8F9FF"/>
-    </svg>
-  </div>
-
-  <!-- PACKAGES -->
-  <section class="packages" id="packages">
-    <div class="sec-header">
-      <div class="flex-row">
-        <div>
-          <span class="eyebrow">Our Packages</span>
-          <h2 class="reveal">Top Destinations</h2>
-          <p class="reveal d1">Hover a card to reveal price & details</p>
-        </div>
-        <div class="tab-pills">
-          <button class="tab-pill active" onclick="switchPkg(this,'dom')">🇮🇳 Domestic</button>
-          <button class="tab-pill" onclick="switchPkg(this,'intl')">✈ International</button>
-        </div>
-      </div>
+    <div class="about-img fade-in">
+      <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=800&q=80" alt="Travelers"/>
+      <div class="deco-circle" style="width:200px;height:200px;right:-60px;top:15%;position:absolute;"></div>
     </div>
 
-    <!-- Domestic cards -->
-    <div class="cards-grid" id="dom-cards">
-      <div class="flip-card reveal">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=500&q=80" alt="Wayanad"/>
-            <div class="flip-front-overlay"><span class="dest">Kerala</span><span class="name">Wayanad</span></div>
-          </div>
-          <div class="flip-back fb-coral"><span class="back-label">Kerala</span><div class="back-name">Wayanad</div><div class="back-price">From <strong>₹8,999</strong></div><div class="back-details">Misty hills, wildlife sanctuaries & spice plantations. 3 Days / 2 Nights package.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
+    <div class="about-content">
+      <span class="script-label fade-in">About Us</span>
+      <h2 class="section-heading fade-in delay-1">We Plan Your Perfect<br>Dream Vacation</h2>
+      <p class="section-para fade-in delay-2">
+        Discover breathtaking destinations with Urban Holidays. We offer expertly crafted domestic and international tour packages, ensuring a seamless and memorable travel experience.
+      </p>
+      <div class="features-grid fade-in delay-2">
+        <div class="feature-row"><span class="check"><i class="fas fa-check"></i></span> Custom Itineraries</div>
+        <div class="feature-row"><span class="check"><i class="fas fa-check"></i></span> Curated Spots</div>
+        <div class="feature-row"><span class="check"><i class="fas fa-check"></i></span> 24/7 Travel Support</div>
+        <div class="feature-row"><span class="check"><i class="fas fa-check"></i></span> Best Price Guarantee</div>
+        <div class="feature-row"><span class="check"><i class="fas fa-check"></i></span> Expert Local Guides</div>
+        <div class="feature-row"><span class="check"><i class="fas fa-check"></i></span> Easy Booking</div>
       </div>
-      <div class="flip-card reveal d1">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=500&q=80" alt="Ooty"/>
-            <div class="flip-front-overlay"><span class="dest">Tamil Nadu</span><span class="name">Ooty</span></div>
-          </div>
-          <div class="flip-back fb-teal"><span class="back-label">Tamil Nadu</span><div class="back-name">Ooty Hills</div><div class="back-price">From <strong>₹5,499</strong></div><div class="back-details">The Queen of Hill Stations. Tea gardens, toy train rides & Doddabetta Peak. 2D/1N.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-      <div class="flip-card reveal d2">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=500&q=80" alt="Goa"/>
-            <div class="flip-front-overlay"><span class="dest">Goa</span><span class="name">Goa Beaches</span></div>
-          </div>
-          <div class="flip-back fb-violet"><span class="back-label">Goa</span><div class="back-name">Goa Beaches</div><div class="back-price">From <strong>₹7,999</strong></div><div class="back-details">Sun, sand & shacks! Water sports, nightlife & old Portuguese heritage. 3D/2N.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-      <div class="flip-card reveal d3">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?w=500&q=80" alt="Manali"/>
-            <div class="flip-front-overlay"><span class="dest">Himachal Pradesh</span><span class="name">Manali</span></div>
-          </div>
-          <div class="flip-back fb-sky"><span class="back-label">Himachal Pradesh</span><div class="back-name">Mega Manali</div><div class="back-price">From <strong>₹6,999</strong></div><div class="back-details">Snow adventures, Rohtang Pass & Hadimba Temple. Mega deal package. 4D/3N.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-      <div class="flip-card reveal">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=500&q=80" alt="Ayodhya"/>
-            <div class="flip-front-overlay"><span class="dest">Uttar Pradesh</span><span class="name">Ayodhya Ram Yatra</span></div>
-          </div>
-          <div class="flip-back fb-yellow"><span class="back-label">Uttar Pradesh</span><div class="back-name">Ayodhya Ram Yatra</div><div class="back-price">From <strong>₹4,999</strong></div><div class="back-details">Sacred pilgrimage to Shri Ram Janmabhoomi & Sarayu Ghat. 2D/1N package.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-      <div class="flip-card reveal d1">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1624454002302-36b824d7bd0a?w=500&q=80" alt="Kashi"/>
-            <div class="flip-front-overlay"><span class="dest">Uttar Pradesh</span><span class="name">Kashi Yatra</span></div>
-          </div>
-          <div class="flip-back fb-orange"><span class="back-label">Uttar Pradesh</span><div class="back-name">Kashi Tirtha Yatra</div><div class="back-price">From <strong>₹5,999</strong></div><div class="back-details">The city of Shiva. Ganga Aarti, Kashi Vishwanath & Sarnath. 3D/2N tour.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-      <div class="flip-card reveal d2">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=500&q=80" alt="Kerala"/>
-            <div class="flip-front-overlay"><span class="dest">Kerala</span><span class="name">Kerala Backwaters</span></div>
-          </div>
-          <div class="flip-back fb-green"><span class="back-label">Kerala</span><div class="back-name">Kerala Backwaters</div><div class="back-price">From <strong>₹9,499</strong></div><div class="back-details">Houseboat stay, Munnar tea estates & Kovalam beach. 4D/3N package.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-      <div class="flip-card reveal d3">
-        <div class="flip-inner">
-          <div class="flip-front"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=500&q=80" alt="Kashmir"/>
-            <div class="flip-front-overlay"><span class="dest">J&K</span><span class="name">Kashmir Valley</span></div>
-          </div>
-          <div class="flip-back fb-pink"><span class="back-label">Jammu & Kashmir</span><div class="back-name">Kashmir Valley</div><div class="back-price">From <strong>₹12,999</strong></div><div class="back-details">Dal Lake houseboats, Gulmarg snow & Pahalgam meadows. 5D/4N package.</div><a href="#" class="back-btn">Book Now →</a></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- International cards (hidden) -->
-    <div class="cards-grid" id="intl-cards" style="display:none;">
-      <div class="flip-card reveal"><div class="flip-inner"><div class="flip-front"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80" alt="Bali"/><div class="flip-front-overlay"><span class="dest">Indonesia</span><span class="name">Bali</span></div></div><div class="flip-back fb-coral"><span class="back-label">Indonesia</span><div class="back-name">Bali Getaway</div><div class="back-price">From <strong>₹29,999</strong></div><div class="back-details">Temples, rice terraces & beach clubs. The island of gods. 5D/4N.</div><a href="#" class="back-btn">Book Now →</a></div></div></div>
-      <div class="flip-card reveal d1"><div class="flip-inner"><div class="flip-front"><img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=80" alt="Thailand"/><div class="flip-front-overlay"><span class="dest">Thailand</span><span class="name">Bangkok & Phuket</span></div></div><div class="flip-back fb-teal"><span class="back-label">Thailand</span><div class="back-name">Thailand 24,999</div><div class="back-price">From <strong>₹24,999</strong></div><div class="back-details">Street food heaven, floating markets & turquoise islands. 6D/5N.</div><a href="#" class="back-btn">Book Now →</a></div></div></div>
-      <div class="flip-card reveal d2"><div class="flip-inner"><div class="flip-front"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Dubai"/><div class="flip-front-overlay"><span class="dest">UAE</span><span class="name">Dubai Luxury</span></div></div><div class="flip-back fb-yellow"><span class="back-label">UAE</span><div class="back-name">Dubai Luxury</div><div class="back-price">From <strong>₹34,999</strong></div><div class="back-details">Burj Khalifa, desert safari & Gold Souk. 5D/4N luxury package.</div><a href="#" class="back-btn">Book Now →</a></div></div></div>
-      <div class="flip-card reveal d3"><div class="flip-inner"><div class="flip-front"><img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=500&q=80" alt="Vietnam"/><div class="flip-front-overlay"><span class="dest">Vietnam</span><span class="name">Vietnam Treasures</span></div></div><div class="flip-back fb-violet"><span class="back-label">Vietnam</span><div class="back-name">Vietnam 24,999</div><div class="back-price">From <strong>₹24,999</strong></div><div class="back-details">Halong Bay cruise, Hoi An lanterns & Ho Chi Minh. 6D/5N.</div><a href="#" class="back-btn">Book Now →</a></div></div></div>
+      <a href="#" class="btn-learn fade-in delay-3">Learn More</a>
     </div>
   </section>
 
-  <!-- OVERSEAS HIGHLIGHT -->
-  <section class="overseas" id="gallery">
-    <h2 class="reveal" style="text-align:center; margin-bottom:2rem;">Top <span style="color:var(--coral)">Overseas</span> Destinations</h2>
-    <div class="overseas-grid reveal">
-      <div class="intl-card ic-coral">
+  <!-- TOP DOMESTIC DESTINATIONS -->
+  <section class="packages-section" id="packages">
+    <div class="section-center fade-in">
+      <span class="script-label">Our Packages</span>
+      <h2 class="section-heading">Top Domestic Destinations</h2>
+      <p class="section-para">Explore the incredible diversity of India<br>with our handpicked selection of top travel destinations.</p>
+    </div>
+    <div class="cards-row fade-in delay-1">
+      <div class="pkg-card">
+        <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&q=80" alt="Wayanad"/>
+        <div class="pkg-card-overlay"></div>
+        <div class="pkg-card-name">Wayanad</div>
+      </div>
+      <div class="pkg-card">
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=600&q=80" alt="Ooty"/>
+        <div class="pkg-card-overlay"></div>
+        <div class="pkg-card-name">Ooty</div>
+      </div>
+      <div class="pkg-card">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="Goa"/>
+        <div class="pkg-card-overlay"></div>
+        <div class="pkg-card-name">Goa</div>
+      </div>
+      <div class="pkg-card">
+        <img src="https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?w=600&q=80" alt="Manali"/>
+        <div class="pkg-card-overlay"></div>
+        <div class="pkg-card-name">Mega Manali 6999</div>
+      </div>
+      <div class="pkg-card">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80" alt="Ayodhya"/>
+        <div class="pkg-card-overlay"></div>
+        <div class="pkg-card-name">Ayodhya Ram Yatra</div>
+      </div>
+      <div class="pkg-card">
+        <img src="https://images.unsplash.com/photo-1624454002302-36b824d7bd0a?w=600&q=80" alt="Kashi"/>
+        <div class="pkg-card-overlay"></div>
+        <div class="pkg-card-name">Kashi Tirtha Yatra</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP OVERSEAS DESTINATIONS -->
+  <section class="packages-section" style="padding-top:0;">
+    <div class="section-center fade-in">
+      <h2 class="section-heading">Top Overseas Destinations</h2>
+      <p class="section-para">Discover breathtaking international locations<br>each offering a unique and unforgettable adventure.</p>
+    </div>
+    <div class="overseas-row fade-in delay-1">
+      <div class="intl-card">
+        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=800&q=80" alt="Thailand"/>
+        <div class="intl-card-overlay"></div>
+        <div class="intl-card-name">Thailand 24,999</div>
+      </div>
+      <div class="intl-card">
+        <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80" alt="Vietnam"/>
+        <div class="intl-card-overlay"></div>
+        <div class="intl-card-name">Vietnam Treasures 24,999</div>
+      </div>
+      <div class="intl-card">
         <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali"/>
-        <div class="intl-overlay"><span class="intl-tag">Indonesia</span><div class="intl-name">Breathtaking Bali</div><div class="intl-price">From <b>₹29,999</b></div></div>
-      </div>
-      <div class="intl-card ic-teal">
-        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80" alt="Thailand"/>
-        <div class="intl-overlay"><span class="intl-tag">Thailand</span><div class="intl-name">Thailand 24,999</div><div class="intl-price">From <b>₹24,999</b></div></div>
-      </div>
-      <div class="intl-card ic-violet">
-        <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="Vietnam"/>
-        <div class="intl-overlay"><span class="intl-tag">Vietnam</span><div class="intl-name">Vietnam Treasures</div><div class="intl-price">From <b>₹24,999</b></div></div>
+        <div class="intl-card-overlay"></div>
+        <div class="intl-card-name">Breathtaking Bali Getaway</div>
       </div>
     </div>
   </section>
 
   <!-- WHY CHOOSE US -->
-  <section class="why">
-    <div class="why-top">
-      <div>
-        <span class="eyebrow">Why Choose Us</span>
-        <h2 class="reveal">Why Travel With<br>Urban Holidays</h2>
-        <p class="reveal d1">We are dedicated to providing you with a seamless and unforgettable travel experience from the very first click to your safe return home.</p>
+  <section class="why-section">
+    <div class="why-images">
+      <div class="oval-outline"></div>
+      <div class="circle-img ci-2">
+        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=600&q=80" alt="Travel"/>
       </div>
-      <div class="why-top-img reveal d2">
-        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=700&q=80" alt="Travel"/>
+      <div class="circle-img ci-1">
+        <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80" alt="Travel"/>
+      </div>
+      <div class="circle-img ci-3">
+        <img src="https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=400&q=80" alt="Travel"/>
       </div>
     </div>
-    <div class="why-features">
-      <div class="why-feat wf-c reveal"><span class="wf-icon">💰</span><h4>Best Price Guarantee</h4><p>Competitive pricing with zero hidden fees. What you see is exactly what you pay.</p></div>
-      <div class="why-feat wf-t reveal d1"><span class="wf-icon">🕐</span><h4>24/7 Assistance</h4><p>Our dedicated support team is available around the clock — wherever you are in the world.</p></div>
-      <div class="why-feat wf-y reveal d2"><span class="wf-icon">🗺</span><h4>Handpicked Itineraries</h4><p>Every route is hand-crafted by our travel experts for maximum beauty and comfort.</p></div>
-      <div class="why-feat wf-v reveal"><span class="wf-icon">✦</span><h4>Customizable Tours</h4><p>Your trip, your rules. We tailor every detail to match your style and preferences.</p></div>
-      <div class="why-feat wf-s reveal d1"><span class="wf-icon">🧭</span><h4>Expert Local Guides</h4><p>Knowledgeable locals who bring culture, stories, and hidden gems to life.</p></div>
-      <div class="why-feat wf-g reveal d2"><span class="wf-icon">📋</span><h4>Seamless Planning</h4><p>From bookings to boarding — we handle every detail so you just enjoy the ride.</p></div>
+
+    <div class="why-content">
+      <span class="script-label fade-in">Why Choose Us</span>
+      <h2 class="section-heading fade-in delay-1">Why Travel With<br>Urban Holidays</h2>
+      <p class="section-para fade-in delay-2">We are dedicated to providing you with a seamless and unforgettable travel experience from start to finish.</p>
+
+      <div class="why-cards fade-in delay-2">
+        <div class="why-card">
+          <div class="why-icon-wrap"><i class="fas fa-calendar-check"></i></div>
+          <h4>Seamless Planning</h4>
+          <p>From booking to departure, we handle all the details so you can relax and enjoy the journey.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon-wrap"><i class="fas fa-tag"></i></div>
+          <h4>Best Price Guarantee</h4>
+          <p>We offer competitive pricing, ensuring you get the most value without any hidden fees.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon-wrap"><i class="fas fa-headset"></i></div>
+          <h4>24/7 Assistance</h4>
+          <p>Our dedicated support team is available around the clock to assist you anytime during travels.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon-wrap"><i class="fas fa-map-marked-alt"></i></div>
+          <h4>Handpicked Itineraries</h4>
+          <p>Our travel experts craft unique itineraries to the world's most breathtaking destinations.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon-wrap"><i class="fas fa-sliders-h"></i></div>
+          <h4>Customizable Tours</h4>
+          <p>We offer flexibility to tailor your trip to match your personal interests and travel style.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon-wrap"><i class="fas fa-user-tie"></i></div>
+          <h4>Expert Local Guides</h4>
+          <p>Experience your destination with our knowledgeable guides who bring local culture to life.</p>
+        </div>
+      </div>
     </div>
   </section>
-
-  <!-- WAVE -->
-  <div class="wave-divider" style="background:var(--dark);">
-    <svg viewBox="0 0 1440 50" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <path d="M0,0 C480,50 960,0 1440,0 L1440,50 L0,50 Z" fill="white"/>
-    </svg>
-  </div>
 
   <!-- TESTIMONIALS -->
-  <section class="testimonials">
-    <div class="testi-header">
-      <span class="eyebrow reveal">Testimonials</span>
-      <h2 class="reveal d1">What Our Travelers Say</h2>
+  <section class="testimonials" id="gallery">
+    <!-- Floating side avatars -->
+    <div class="float-avatar fa-tl">
+      <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt=""/>
     </div>
+    <div class="float-avatar fa-bl">
+      <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=100&q=80" alt=""/>
+    </div>
+    <div class="float-avatar fa-tr">
+      <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100&q=80" alt=""/>
+    </div>
+    <div class="float-avatar fa-br">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt=""/>
+    </div>
+
+    <div class="testi-header">
+      <span class="script-label fade-in">Testimonials</span>
+      <h2 class="section-heading fade-in delay-1">What Our Travelers Say</h2>
+      <p class="section-para fade-in delay-2">Real stories from our clients who have explored the world with us.</p>
+    </div>
+
     <div class="testi-grid">
-      <div class="testi-card tc-c reveal">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-quote">"</div>
-        <p class="testi-text">Amazing Kerala Backwaters tour! The houseboat experience was unforgettable. Urban Holidays made everything seamless and memorable. Highly recommended!</p>
-        <div class="testi-author">
-          <div class="testi-av" style="background:var(--coral)">A</div>
-          <div><div class="testi-name">Arjun Mehra</div><div class="testi-role">Travel Enthusiast</div></div>
-        </div>
+      <div class="testi-card fade-in">
+        <div class="testi-quote-icon">66</div>
+        <p class="testi-text">Amazing Kerala Backwaters Tour! The Houseboat Experience Was Unforgettable. Urban Holidays Made Our Trip Seamless And Memorable. Highly Recommended!</p>
+        <div class="divider-line"></div>
+        <div class="testi-name">Arjun Mehra</div>
+        <div class="testi-role">Travel Enthusiast</div>
       </div>
-      <div class="testi-card tc-t reveal d1">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-quote">"</div>
-        <p class="testi-text">Our Dubai trip was perfectly planned and executed. From booking to the actual tour, everything was smooth. The team was professional and helpful throughout.</p>
-        <div class="testi-author">
-          <div class="testi-av" style="background:var(--teal)">D</div>
-          <div><div class="testi-name">Divya Sharma</div><div class="testi-role">Business Owner</div></div>
-        </div>
+      <div class="testi-card fade-in delay-1">
+        <div class="testi-quote-icon">66</div>
+        <p class="testi-text">Our Dubai Trip Was Perfectly Planned And Executed. From Booking To The Actual Tour, Everything Was Smooth. The Team Was Professional And Helpful Throughout.</p>
+        <div class="divider-line"></div>
+        <div class="testi-name">Divya Sharma</div>
+        <div class="testi-role">Business Owner</div>
       </div>
-      <div class="testi-card tc-v reveal d2">
-        <div class="testi-stars">★★★★★</div>
-        <div class="testi-quote">"</div>
-        <p class="testi-text">Excellent service and great value for money! Our Goa vacation was fantastic. The team ensured we had the best experience at every single step.</p>
-        <div class="testi-author">
-          <div class="testi-av" style="background:var(--violet)">R</div>
-          <div><div class="testi-name">Ravi Kulkarni</div><div class="testi-role">IT Consultant</div></div>
-        </div>
+      <div class="testi-card fade-in delay-2">
+        <div class="testi-quote-icon">66</div>
+        <p class="testi-text">Excellent Service And Great Value For Money! Our Goa Vacation Was Fantastic. The Team Ensured We Had The Best Experience At Every Step.</p>
+        <div class="divider-line"></div>
+        <div class="testi-name">Ravi Kulkarni</div>
+        <div class="testi-role">IT Consultant</div>
       </div>
     </div>
   </section>
-
-  <!-- CTA STRIP -->
-  <div class="cta-strip">
-    <div>
-      <h2>Your Next Adventure<br>Starts Right Here</h2>
-      <p>Don't wait — the best trips get booked fast. Let's plan yours today.</p>
-    </div>
-    <div class="actions">
-      <a href="#packages" class="btn-cta-white">Book Now →</a>
-      <a href="#contact" class="btn-cta-ghost2">Get in Touch</a>
-    </div>
-  </div>
 
   <!-- FOOTER -->
   <footer id="contact">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="logo-mark-f">UH</div>
-        <div class="brand-name">URBAN HOLIDAYS</div>
-        <div class="brand-sub">Tours & Travels</div>
-        <p>Discover breathtaking destinations with expertly crafted domestic and international tour packages — ensuring a seamless and memorable travel experience.</p>
-        <div class="social-row">
-          <a href="#" class="soc-btn soc-fb">f</a>
-          <a href="#" class="soc-btn soc-tw">t</a>
-          <a href="#" class="soc-btn soc-ig">ig</a>
-          <a href="#" class="soc-btn soc-li">in</a>
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <a href="#" class="footer-logo">
+          <div class="logo-icon"><i class="fas fa-plane-departure"></i></div>
+          <div class="logo-text">
+            <div class="name">URBAN HOLIDAYS</div>
+            <div class="sub">Tours and Travels</div>
+          </div>
+        </a>
+        <p class="footer-desc">Discover breathtaking destinations with Urban Holidays. We offer expertly crafted domestic and international tour packages, ensuring a seamless and memorable travel experience.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
+
+      <!-- Company -->
       <div class="footer-col">
         <h4>Company</h4>
         <ul class="footer-links">
           <li><a href="#">Home</a></li>
-          <li><a href="#about">About Us</a></li>
+          <li><a href="#about">About us</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="#">Privacy Policy</a></li>
         </ul>
       </div>
+
+      <!-- Tours -->
       <div class="footer-col">
         <h4>Tours</h4>
         <ul class="footer-links">
           <li><a href="#packages">Domestic Tours</a></li>
           <li><a href="#packages">International Tours</a></li>
-          <li><a href="#">Honeymoon Packages</a></li>
-          <li><a href="#">Group Tours</a></li>
-          <li><a href="#">Pilgrimage Tours</a></li>
         </ul>
       </div>
+
+      <!-- Contact -->
       <div class="footer-col">
         <h4>Contact Us</h4>
-        <div class="contact-item">
-          <div class="ci-icon ci-c">📍</div>
-          <div class="ci-text">12-3-296, 7th Cross, Urban Nagar,<br>Hyderabad, Telangana – 500001</div>
+        <div class="contact-row">
+          <div class="contact-icon ci-green"><i class="fas fa-map-marker-alt"></i></div>
+          <span>12-3-296, 7th Cross, Urban Nagar,<br>Hyderabad, Telangana – 500001</span>
         </div>
-        <div class="contact-item">
-          <div class="ci-icon ci-t">📞</div>
-          <div class="ci-text">+91 98765 43210</div>
+        <div class="contact-row">
+          <div class="contact-icon ci-blue"><i class="fas fa-phone-alt"></i></div>
+          <span>+91 98765 43210</span>
         </div>
-        <div class="contact-item">
-          <div class="ci-icon ci-y">✉</div>
-          <div class="ci-text">hello@urbanholidays.in</div>
+        <div class="contact-row">
+          <div class="contact-icon ci-orange"><i class="fas fa-envelope"></i></div>
+          <span>hello@urbanholidays.in</span>
         </div>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <span>© 2026 Urban Holidays Tours and Travels. All rights reserved.</span>
-      <span>Made with ❤️ for wanderers</span>
+      <span>Copyright © 2026 Urban Holidays Tours and Travels</span>
+      <span>Designed and Developed by <a href="#">Your Dev Team</a></span>
     </div>
   </footer>
 
-  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
   <script>
-    // Custom cursor
-    const cur = document.getElementById('cursor');
-    const ring = document.getElementById('cursor-ring');
-    document.addEventListener('mousemove', e => {
-      cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
-      setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 60);
-    });
-    document.querySelectorAll('a,button').forEach(el => {
-      el.addEventListener('mouseenter', () => { cur.style.width='22px'; cur.style.height='22px'; ring.style.width='60px'; ring.style.height='60px'; });
-      el.addEventListener('mouseleave', () => { cur.style.width='14px'; cur.style.height='14px'; ring.style.width='40px'; ring.style.height='40px'; });
-    });
+    // Hero slider
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const destNames = ['Wayanad', 'Ooty', 'Kashmir', 'Goa'];
+    const taglines = ['start your journey', 'explore the hills', 'discover paradise', 'feel the breeze'];
+    let cur = 0;
 
-    // Navbar scroll
-    const navbar = document.getElementById('navbar');
+    function goSlide(n) {
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = n;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+      document.getElementById('dest-name').textContent = destNames[cur];
+      document.getElementById('hero-tagline').textContent = taglines[cur];
+    }
+
+    setInterval(() => goSlide((cur + 1) % slides.length), 4500);
+
+    // Scroll to top visibility
+    const scrollBtn = document.getElementById('scrollTop');
     window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 60);
-      document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+      scrollBtn.classList.toggle('show', window.scrollY > 400);
     });
 
-    // Typewriter
-    const words = ['You.', 'India.', 'Waiting.', 'Beautiful.'];
-    let wi = 0, ci = 0, del = false;
-    const tw = document.getElementById('typewriter');
-    function type() {
-      const word = words[wi];
-      if (!del) {
-        tw.textContent = word.slice(0, ++ci);
-        if (ci === word.length) { del = true; setTimeout(type, 1800); return; }
-      } else {
-        tw.textContent = word.slice(0, --ci);
-        if (ci === 0) { del = false; wi = (wi + 1) % words.length; }
-      }
-      setTimeout(type, del ? 60 : 110);
-    }
-    setTimeout(type, 1200);
-
-    // Package tab switch
-    function switchPkg(btn, cat) {
-      document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('dom-cards').style.display  = cat === 'dom'  ? 'grid' : 'none';
-      document.getElementById('intl-cards').style.display = cat === 'intl' ? 'grid' : 'none';
-    }
-
-    // Counter animation
-    function animateCounter(el) {
-      const target = parseInt(el.dataset.target);
-      const suffix = el.dataset.suffix || (target >= 1000 ? 'K+' : '+');
-      const dispTarget = target >= 1000 ? target / 1000 : target;
-      let cur = 0, step = dispTarget / 60;
-      const timer = setInterval(() => {
-        cur = Math.min(cur + step, dispTarget);
-        el.textContent = (Number.isInteger(dispTarget) ? Math.floor(cur) : cur.toFixed(1)) + suffix;
-        if (cur >= dispTarget) clearInterval(timer);
-      }, 25);
-    }
-
-    // Intersection observer
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          // Trigger counter if stat
-          const num = e.target.querySelector('.stat-num[data-target]');
-          if (num) animateCounter(num);
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Stat boxes with counter
-    document.querySelectorAll('.stat-box').forEach(box => {
-      const io2 = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) {
-          const num = box.querySelector('[data-target]');
-          if (num) animateCounter(num);
-          io2.unobserve(box);
-        }
-      }, { threshold: 0.5 });
-      io2.observe(box);
-    });
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
